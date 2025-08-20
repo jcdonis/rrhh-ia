@@ -1,0 +1,121 @@
+---
+// Chart.js initialization script component
+---
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const FONT_COLOR = '#374151';
+    const GRID_COLOR = '#e5e7eb';
+    const PALETTE = {
+      red: '#FF4E50',
+      orange: '#FC913A',
+      yellow: '#F9D423',
+      green: '#4CAF50',
+      blue: '#1E90FF',
+      purple: '#9C27B0',
+      indigo: '#4338CA'
+    };
+
+    const tooltipTitleCallback = function(tooltipItems) {
+      const item = tooltipItems[0];
+      let label = item.chart.data.labels[item.dataIndex];
+      if (Array.isArray(label)) {
+        return label.join(' ');
+      } else {
+        return label;
+      }
+    };
+
+    const wrapLabel = (label) => {
+      const maxLength = 16;
+      if (label.length <= maxLength) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let currentLine = '';
+      words.forEach(word => {
+        if ((currentLine + word).length > maxLength) {
+          lines.push(currentLine.trim());
+          currentLine = '';
+        }
+        currentLine += word + ' ';
+      });
+      lines.push(currentLine.trim());
+      return lines;
+    };
+
+    const defaultOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            color: FONT_COLOR
+          }
+        },
+        tooltip: {
+          callbacks: {
+            title: tooltipTitleCallback
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: FONT_COLOR },
+          grid: { color: GRID_COLOR }
+        },
+        y: {
+          ticks: { color: FONT_COLOR },
+          grid: { color: GRID_COLOR }
+        }
+      }
+    };
+
+    // Initialize HR Tech Gap Chart
+    const hrTechGapCtx = document.getElementById('hrTechGapChart');
+    if (hrTechGapCtx) {
+      const hrTechGapChart = new Chart(hrTechGapCtx.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Líderes de RR.HH. insatisfechos con su tecnología', 'Empleados con dificultades para usar la tecnología'].map(wrapLabel),
+          datasets: [{
+            label: '% de Insatisfacción / Dificultad',
+            data: [55, 69],
+            backgroundColor: [PALETTE.red, PALETTE.orange],
+            borderColor: ['#FFFFFF'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          ...defaultOptions,
+          indexAxis: 'y',
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                color: FONT_COLOR,
+                callback: function(value) { return value + '%' }
+              },
+              grid: { color: GRID_COLOR }
+            },
+            y: {
+              ticks: { color: FONT_COLOR },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: tooltipTitleCallback,
+                label: function(context) {
+                  return `${context.dataset.label}: ${context.raw}%`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  });
+</script>

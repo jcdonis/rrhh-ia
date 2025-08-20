@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ChallengeSection from '../components/ChallengeSection.astro';
+import TalentCycleSection from '../components/TalentCycleSection.astro';
+import AIGeneratorSection from '../components/AIGeneratorSection.astro';
+import StrategiesSection from '../components/StrategiesSection.astro';
+import CaseStudySection from '../components/CaseStudySection.astro';
+import EthicsSection from '../components/EthicsSection.astro';
+import Footer from '../components/Footer.astro';
+import ChartScript from '../components/ChartScript.astro';
+import InteractiveStyles from '../components/InteractiveStyles.astro';
+import AIGeneratorScript from '../components/AIGeneratorScript.astro';
+---
+
+<Layout title="Infografía: La Revolución de la IA en Recursos Humanos">
+  <InteractiveStyles />
+  <Header />
+  
+  <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <ChallengeSection />
+    <TalentCycleSection />
+    
+    <!-- AI Generator Sections -->
+    <AIGeneratorSection 
+      id="gemini-feature"
+      title="Genera tu Propia Descripción de Puesto con IA"
+      description="Experimenta cómo la IA puede ayudarte a redactar descripciones de trabajo claras y profesionales. Describe el puesto que te gustaría cubrir en una empresa como Famiq y la IA hará el resto."
+      inputLabel="Describe el puesto:"
+      inputId="job-description-input"
+      placeholder="Ejemplo: 'Un especialista en marketing digital para un puesto senior, enfocado en comercio B2B en el sector industrial.'"
+      buttonId="generate-button"
+      buttonText="Generar Descripción de Puesto"
+      buttonColor="bg-[#FF4E50] hover:bg-[#ff6e70]"
+      focusColor="focus:border-[#FC913A]"
+      loadingId="loading-indicator"
+      outputId="job-description-output"
+      apiEndpoint="/api/generate-job-description"
+      inputKey="description"
+    />
+
+    <AIGeneratorSection 
+      id="training-plan"
+      title="Genera un Plan de Capacitación"
+      description="Crea un plan de desarrollo personalizado para un rol específico. Describe el puesto, sus responsabilidades clave y los objetivos de formación para generar una hoja de ruta para el éxito del empleado."
+      inputLabel="Describe el rol y los objetivos de formación:"
+      inputId="training-input"
+      placeholder="Ejemplo: 'Un nuevo ingeniero de ventas en Famiq, enfocado en el desarrollo de productos. Necesita aprender sobre aleaciones, técnicas de negociación y software de gestión de relaciones con clientes.'"
+      buttonId="generate-training-button"
+      buttonText="Generar Plan de Capacitación"
+      buttonColor="bg-[#FC913A] hover:bg-[#fcb174]"
+      focusColor="focus:border-[#FC913A]"
+      loadingId="training-loading-indicator"
+      outputId="training-output"
+      apiEndpoint="/api/generate-training-plan"
+      inputKey="input"
+    />
+
+    <AIGeneratorSection 
+      id="interview-questions"
+      title="Genera Preguntas para Entrevista"
+      description="Obtén una lista de preguntas de entrevista bien pensadas para un rol específico. Ingresa el título del puesto y las habilidades clave que buscas para un proceso de selección más efectivo."
+      inputLabel="Título del puesto y habilidades:"
+      inputId="interview-input"
+      placeholder="Ejemplo: 'Gerente de Proyectos, habilidades: gestión de equipos, software JIRA, presupuesto.'"
+      buttonId="generate-interview-button"
+      buttonText="Generar Preguntas para Entrevista"
+      buttonColor="bg-[#F9D423] hover:bg-[#fbdc4c]"
+      textColor="text-gray-800"
+      focusColor="focus:border-[#F9D423]"
+      loadingId="interview-loading-indicator"
+      outputId="interview-output"
+      apiEndpoint="/api/generate-interview-questions"
+      inputKey="input"
+    />
+
+    <AIGeneratorSection 
+      id="performance-review"
+      title="Genera un Borrador de Evaluación de Desempeño"
+      description="Crea un borrador estructurado para la evaluación de desempeño de un empleado. Describe sus logros clave y las áreas de mejora para obtener una evaluación profesional y equilibrada."
+      inputLabel="Empleado, logros y áreas de mejora:"
+      inputId="review-input"
+      placeholder="Ejemplo: 'Empleado: Juan Pérez. Logros: superó la cuota de ventas en un 15% en el último trimestre, lideró el proyecto X, mentorizó a dos nuevos empleados. Áreas de mejora: necesita delegar más tareas, mejorar la comunicación en equipo.'"
+      buttonId="generate-review-button"
+      buttonText="Generar Borrador de Evaluación"
+      buttonColor="bg-[#4CAF50] hover:bg-[#66bb6a]"
+      focusColor="focus:border-[#4CAF50]"
+      loadingId="review-loading-indicator"
+      outputId="review-output"
+      apiEndpoint="/api/generate-performance-review"
+      inputKey="input"
+    />
+
+    <AIGeneratorSection 
+      id="internal-announcement"
+      title="Genera un Borrador de Anuncio Interno"
+      description="Obtén un borrador de comunicación interna profesional para tu empresa. Describe el propósito del anuncio (ej. un nuevo empleado, un evento de la empresa) y la IA redactará el mensaje por ti."
+      inputLabel="Describe el anuncio:"
+      inputId="announcement-input"
+      placeholder="Ejemplo: 'Anunciar la nueva política de trabajo flexible, enfatizando la confianza y el compromiso con el equilibrio entre la vida laboral y personal.'"
+      buttonId="generate-announcement-button"
+      buttonText="Generar Anuncio"
+      buttonColor="bg-[#1E90FF] hover:bg-[#4da6ff]"
+      focusColor="focus:border-[#1E90FF]"
+      loadingId="announcement-loading-indicator"
+      outputId="announcement-output"
+      apiEndpoint="/api/generate-announcement"
+      inputKey="input"
+    />
+
+    <AIGeneratorSection 
+      id="onboarding-checklist"
+      title="Genera una Lista de Verificación de Incorporación"
+      description="Asegura una incorporación sin problemas para los nuevos empleados. Describe el puesto y el departamento para obtener una lista de verificación detallada y organizada."
+      inputLabel="Describe el puesto y departamento:"
+      inputId="onboarding-input"
+      placeholder="Ejemplo: 'Desarrollador de software junior en el departamento de TI.'"
+      buttonId="generate-onboarding-button"
+      buttonText="Generar Lista de Verificación"
+      buttonColor="bg-purple-500 hover:bg-purple-700"
+      focusColor="focus:border-purple-500"
+      loadingId="onboarding-loading-indicator"
+      outputId="onboarding-output"
+      apiEndpoint="/api/generate-onboarding"
+      inputKey="input"
+    />
+
+    <AIGeneratorSection 
+      id="team-building-generator"
+      title="Genera Ideas de Team Building"
+      description="Obtén sugerencias creativas para fortalecer el espíritu de equipo. Ingresa el tamaño del equipo, el presupuesto y el objetivo de la actividad para obtener una lista personalizada."
+      inputLabel="Describe el equipo y el objetivo:"
+      inputId="team-building-input"
+      placeholder="Ejemplo: 'Equipo de 15 personas del área de ventas, con presupuesto de $500. El objetivo es mejorar la comunicación y celebrar un logro.'"
+      buttonId="generate-team-button"
+      buttonText="Generar Ideas de Team Building"
+      buttonColor="bg-indigo-600 hover:bg-indigo-800"
+      focusColor="focus:border-indigo-600"
+      loadingId="team-loading-indicator"
+      outputId="team-output"
+      apiEndpoint="/api/generate-team-building"
+      inputKey="input"
+    />
+
+    <StrategiesSection />
+    <CaseStudySection />
+    <EthicsSection />
+  </main>
+
+  <Footer />
+  <ChartScript />
+  <!-- Added AI generator client-side logic -->
+  <AIGeneratorScript />
+</Layout>

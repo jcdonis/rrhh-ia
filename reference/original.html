@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: La Revolución de la IA en Recursos Humanos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-value {
+            font-weight: 900;
+            color: #FF4E50;
+        }
+        .flowchart-step {
+            border-color: #FC913A;
+            transition: all 0.3s ease-in-out;
+        }
+        .flowchart-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .flowchart-arrow {
+            color: #FC913A;
+        }
+        .text-purple-500 {
+            color: #9C27B0;
+        }
+        .bg-purple-500 {
+            background-color: #9C27B0;
+        }
+        .hover\:bg-purple-700:hover {
+            background-color: #7B1FA2;
+        }
+        .focus\:border-purple-500:focus {
+            border-color: #9C27B0;
+        }
+        .text-indigo-600 {
+            color: #4338CA;
+        }
+        .bg-indigo-600 {
+            background-color: #4338CA;
+        }
+        .hover\:bg-indigo-800:hover {
+            background-color: #312E81;
+        }
+        .focus\:border-indigo-600:focus {
+            border-color: #4338CA;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900">RR.HH. y la Revolución de la <span class="text-[#FF4E50]">Inteligencia Artificial</span></h1>
+            <p class="mt-2 text-lg md:text-xl text-gray-600">Transformando la gestión del talento para un futuro más estratégico y humano.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        
+        <section id="challenge" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2">El Desafío Actual de Recursos Humanos</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Los equipos de RR.HH. enfrentan una presión sin precedentes, agravada por herramientas tecnológicas que no cumplen con las expectativas.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold text-center mb-4">Brecha Tecnológica en RR.HH.</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="hrTechGapChart"></canvas>
+                    </div>
+                    <p class="text-center mt-4 text-sm">Datos de Gartner revelan una insatisfacción generalizada tanto en líderes como en empleados, lo que impacta directamente en la productividad.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                     <h3 class="text-xl font-semibold mb-4">El Impacto de la IA en la Productividad</h3>
+                     <div class="my-6">
+                        <span class="text-8xl md:text-9xl kpi-value">40%</span>
+                     </div>
+                     <p class="text-lg">Es el <span class="font-bold">aumento promedio en la productividad</span> de los empleados en empresas que adoptan sistemas de gestión del desempeño basados en IA.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="talent-cycle" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2">Optimizando el Ciclo de Talento con IA</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Desde la atracción hasta el desarrollo, la IA redefine cada etapa de la gestión de personas, generando resultados medibles.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <h3 class="text-xl font-semibold mb-2">Reclutamiento Inteligente</h3>
+                    <p class="mb-4">La IA automatiza el filtrado de CVs y reduce los sesgos inconscientes en la contratación.</p>
+                    <p class="text-5xl kpi-value">25%</p>
+                    <p class="font-semibold">Menos sesgo en revisiones de desempeño.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-5xl mb-4">📈</div>
+                    <h3 class="text-xl font-semibold mb-2">Desempeño y Compromiso</h3>
+                    <p class="mb-4">El feedback continuo impulsado por IA reemplaza las revisiones anuales, aumentando el compromiso.</p>
+                    <p class="text-5xl kpi-value">50%</p>
+                    <p class="font-semibold">Más compromiso de los empleados.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-5xl mb-4">⏱️</div>
+                    <h3 class="text-xl font-semibold mb-2">Productividad del Empleado</h3>
+                    <p class="mb-4">Herramientas de IA generativa y de organización automatizan tareas y liberan tiempo para el trabajo estratégico.</p>
+                    <p class="text-5xl kpi-value">3 días</p>
+                    <p class="font-semibold">Ahorrados al mes por empleado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gemini-feature" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera tu Propia Descripción de Puesto con IA ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Experimenta cómo la IA puede ayudarte a redactar descripciones de trabajo claras y profesionales. Describe el puesto que te gustaría cubrir en una empresa como Famiq y la IA hará el resto.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="job-description-input" class="block text-gray-700 font-bold mb-2">Describe el puesto:</label>
+                <textarea id="job-description-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-[#FC913A] transition" placeholder="Ejemplo: 'Un especialista en marketing digital para un puesto senior, enfocado en comercio B2B en el sector industrial.'"></textarea>
+
+                <button id="generate-button" class="w-full bg-[#FF4E50] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#ff6e70] transition mb-4">
+                    ✨ Generar Descripción de Puesto ✨
+                </button>
+
+                <div id="loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Generando... por favor espera...
+                </div>
+
+                <div id="job-description-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated text will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="training-plan" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera un Plan de Capacitación ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Crea un plan de desarrollo personalizado para un rol específico. Describe el puesto, sus responsabilidades clave y los objetivos de formación para generar una hoja de ruta para el éxito del empleado.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="training-input" class="block text-gray-700 font-bold mb-2">Describe el rol y los objetivos de formación:</label>
+                <textarea id="training-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-[#FC913A] transition" placeholder="Ejemplo: 'Un nuevo ingeniero de ventas en Famiq, enfocado en el desarrollo de productos. Necesita aprender sobre aleaciones, técnicas de negociación y software de gestión de relaciones con clientes.'"></textarea>
+
+                <button id="generate-training-button" class="w-full bg-[#FC913A] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#fcb174] transition mb-4">
+                    ✨ Generar Plan de Capacitación ✨
+                </button>
+                <div id="training-loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Generando el plan... por favor espera...
+                </div>
+
+                <div id="training-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated training plan will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="interview-questions" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera Preguntas para Entrevista ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Obtén una lista de preguntas de entrevista bien pensadas para un rol específico. Ingresa el título del puesto y las habilidades clave que buscas para un proceso de selección más efectivo.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="interview-input" class="block text-gray-700 font-bold mb-2">Título del puesto y habilidades:</label>
+                <textarea id="interview-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-[#F9D423] transition" placeholder="Ejemplo: 'Gerente de Proyectos, habilidades: gestión de equipos, software JIRA, presupuesto.'"></textarea>
+
+                <button id="generate-interview-button" class="w-full bg-[#F9D423] text-gray-800 font-bold py-3 px-4 rounded-lg hover:bg-[#fbdc4c] transition mb-4">
+                    ✨ Generar Preguntas para Entrevista ✨
+                </button>
+                <div id="interview-loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Generando las preguntas... por favor espera...
+                </div>
+
+                <div id="interview-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated interview questions will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="performance-review" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera un Borrador de Evaluación de Desempeño ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Crea un borrador estructurado para la evaluación de desempeño de un empleado. Describe sus logros clave y las áreas de mejora para obtener una evaluación profesional y equilibrada.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="review-input" class="block text-gray-700 font-bold mb-2">Empleado, logros y áreas de mejora:</label>
+                <textarea id="review-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-[#4CAF50] transition" placeholder="Ejemplo: 'Empleado: Juan Pérez. Logros: superó la cuota de ventas en un 15% en el último trimestre, lideró el proyecto X, mentorizó a dos nuevos empleados. Áreas de mejora: necesita delegar más tareas, mejorar la comunicación en equipo.'"></textarea>
+
+                <button id="generate-review-button" class="w-full bg-[#4CAF50] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#66bb6a] transition mb-4">
+                    ✨ Generar Borrador de Evaluación ✨
+                </button>
+                <div id="review-loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Generando el borrador... por favor espera...
+                </div>
+
+                <div id="review-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated performance review will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="internal-announcement" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera un Borrador de Anuncio Interno ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Obtén un borrador de comunicación interna profesional para tu empresa. Describe el propósito del anuncio (ej. un nuevo empleado, un evento de la empresa) y la IA redactará el mensaje por ti.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="announcement-input" class="block text-gray-700 font-bold mb-2">Describe el anuncio:</label>
+                <textarea id="announcement-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-[#1E90FF] transition" placeholder="Ejemplo: 'Anunciar la nueva política de trabajo flexible, enfatizando la confianza y el compromiso con el equilibrio entre la vida laboral y personal.'"></textarea>
+
+                <button id="generate-announcement-button" class="w-full bg-[#1E90FF] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#4da6ff] transition mb-4">
+                    ✨ Generar Anuncio ✨
+                </button>
+                <div id="announcement-loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Generando el anuncio... por favor espera...
+                </div>
+
+                <div id="announcement-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated internal announcement will appear here -->
+                </div>
+            </div>
+        </section>
+        
+        <section id="onboarding-checklist" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera una Lista de Verificación de Incorporación ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Asegura una incorporación sin problemas para los nuevos empleados. Describe el puesto y el departamento para obtener una lista de verificación detallada y organizada.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="onboarding-input" class="block text-gray-700 font-bold mb-2">Describe el puesto y departamento:</label>
+                <textarea id="onboarding-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-purple-500 transition" placeholder="Ejemplo: 'Desarrollador de software junior en el departamento de TI.'"></textarea>
+
+                <button id="generate-onboarding-button" class="w-full bg-purple-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-purple-700 transition mb-4">
+                    ✨ Generar Lista de Verificación ✨
+                </button>
+                <div id="onboarding-loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Generando la lista... por favor espera...
+                </div>
+
+                <div id="onboarding-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated onboarding checklist will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="team-building-generator" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">✨ Genera Ideas de Team Building ✨</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">Obtén sugerencias creativas para fortalecer el espíritu de equipo. Ingresa el tamaño del equipo, el presupuesto y el objetivo de la actividad para obtener una lista personalizada.</p>
+
+            <div class="max-w-xl mx-auto">
+                <label for="team-building-input" class="block text-gray-700 font-bold mb-2">Describe el equipo y el objetivo:</label>
+                <textarea id="team-building-input" class="w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-indigo-600 transition" placeholder="Ejemplo: 'Equipo de 15 personas del área de ventas, con presupuesto de $500. El objetivo es mejorar la comunicación y celebrar un logro.'"></textarea>
+
+                <button id="generate-team-button" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-800 transition mb-4">
+                    ✨ Generar Ideas de Team Building ✨
+                </button>
+                <div id="team-loading-indicator" class="text-center text-gray-500 font-semibold hidden">
+                    Pensando en ideas creativas... por favor espera...
+                </div>
+
+                <div id="team-output" class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4">
+                    <!-- The generated team building ideas will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="strategies" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2">Estrategias Adaptadas por Tamaño de Empresa</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">La adopción de IA no es universal. Las PyMEs y las grandes corporaciones deben seguir caminos diferentes para maximizar el impacto.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-8 border-t-4 border-[#FF4E50]">
+                    <h3 class="text-2xl font-bold mb-4">PyMEs: Flexibilidad y Alto Impacto</h3>
+                    <p class="mb-6">El foco está en soluciones accesibles que resuelvan problemas inmediatos y demuestren valor rápidamente.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><span class="text-[#FF4E50] font-bold mr-3">✓</span><span>Uso de herramientas de IA generativa (Gemini, ChatGPT) para tareas de redacción y resumen.</span></li>
+                        <li class="flex items-start"><span class="text-[#FF4E50] font-bold mr-3">✓</span><span>Adopción de plataformas de productividad con IA nativa (ClickUp, Notion AI).</span></li>
+                        <li class="flex items-start"><span class="text-[#FF4E50] font-bold mr-3">✓</span><span>Implementación de software de RR.HH. "todo en uno" con funciones de IA (Workable, HRPartner).</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-8 border-t-4 border-[#FC913A]">
+                    <h3 class="text-2xl font-bold mb-4">Grandes Empresas: Estrategia y Escala</h3>
+                    <p class="mb-6">La clave es la integración profunda, una estrategia de datos robusta y la inversión en análisis predictivo.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><span class="text-[#FC913A] font-bold mr-3">✓</span><span>Inversión en plataformas de *People Analytics* (Visier) para predecir rotación y planificar la fuerza laboral.</span></li>
+                        <li class="flex items-start"><span class="text-[#FC913A] font-bold mr-3">✓</span><span>Desarrollo de *chatbots* personalizados y sistemas de *onboarding* automatizados a gran escala.</span></li>
+                        <li class="flex items-start"><span class="text-[#FC913A] font-bold mr-3">✓</span><span>Creación de roles internos especializados para liderar la gobernanza y la implementación de la IA.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="famiq-case-study" class="mb-16 bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">Caso de Estudio: Hoja de Ruta de IA para Famiq S.R.L.</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12">Un plan de adopción en tres fases para una empresa metalúrgica argentina, enfocado en construir confianza y lograr una transformación estratégica a largo plazo.</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-4">
+                <div class="flowchart-step w-full md:w-1/3 bg-gray-50 rounded-lg shadow-sm p-6 border-l-4">
+                    <h4 class="text-xl font-bold text-[#FC913A]">Fase 1 <span class="text-sm font-normal text-gray-500">(6-12m)</span></h4>
+                    <p class="font-semibold mt-2 mb-3">Optimización y Confianza</p>
+                    <p class="text-sm">Automatizar tareas de reclutamiento e implementar un chatbot para demostrar el valor tangible de la IA y reducir el trabajo manual en un <strong class="kpi-value">60%</strong>.</p>
+                </div>
+                <div class="text-4xl flowchart-arrow transform rotate-90 md:rotate-0">→</div>
+                <div class="flowchart-step w-full md:w-1/3 bg-gray-50 rounded-lg shadow-sm p-6 border-l-4">
+                    <h4 class="text-xl font-bold text-[#FC913A]">Fase 2 <span class="text-sm font-normal text-gray-500">(12-24m)</span></h4>
+                    <p class="font-semibold mt-2 mb-3">Desempeño y Desarrollo</p>
+                    <p class="text-sm">Implementar feedback continuo y planes de capacitación personalizados para mejorar el compromiso en un <strong class="kpi-value">20%</strong> y reducir la subjetividad.</p>
+                </div>
+                <div class="text-4xl flowchart-arrow transform rotate-90 md:rotate-0">→</div>
+                <div class="flowchart-step w-full md:w-1/3 bg-gray-50 rounded-lg shadow-sm p-6 border-l-4">
+                    <h4 class="text-xl font-bold text-[#FC913A]">Fase 3 <span class="text-sm font-normal text-gray-500">(24m+)</span></h4>
+                    <p class="font-semibold mt-2 mb-3">Inteligencia Estratégica</p>
+                    <p class="text-sm">Usar análisis predictivo para la planificación de la fuerza laboral y la gestión de riesgos, buscando reducir la rotación de personal en un <strong class="kpi-value">10%</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ethics">
+            <h2 class="text-3xl font-bold text-center mb-2">Ética y el Factor Humano</h2>
+            <p class="text-center max-w-3xl mx-auto mb-8">La adopción de IA debe ser un equilibrio entre la tecnología y la humanidad. La supervisión humana, la transparencia y la auditoría de sesgos no son opcionales, son esenciales para construir un futuro laboral más justo.</p>
+            <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-6 border-l-4 border-[#FF4E50]">
+                <h3 class="text-xl font-semibold mb-3">Principios Clave para una IA Responsable</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Supervisión Humana:</span> Las decisiones críticas sobre personas siempre deben contar con la validación de un profesional de RR.HH.</li>
+                    <li><span class="font-semibold">Transparencia:</span> Informar a candidatos y empleados sobre cómo y cuándo se utiliza la IA en los procesos que les afectan.</li>
+                    <li><span class="font-semibold">Auditoría de Sesgos:</span> Revisar y corregir regularmente los algoritmos para asegurar que no perpetúen sesgos históricos.</li>
+                    <li><span class="font-semibold">Foco en la Empatía:</span> Usar el tiempo liberado por la IA para fortalecer la conexión humana, el apoyo y el bienestar.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>Esta infografía es una visualización de datos basada en el informe "Estrategias de Recursos Humanos en la Era de la Inteligencia Artificial".</p>
+            <p>&copy; 2025. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const FONT_COLOR = '#374151';
+            const GRID_COLOR = '#e5e7eb';
+            const PALETTE = {
+                red: '#FF4E50',
+                orange: '#FC913A',
+                yellow: '#F9D423',
+                green: '#4CAF50',
+                blue: '#1E90FF',
+                purple: '#9C27B0',
+                indigo: '#4338CA'
+            };
+
+            const tooltipTitleCallback = function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const defaultOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: FONT_COLOR
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: FONT_COLOR },
+                        grid: { color: GRID_COLOR }
+                    },
+                    y: {
+                        ticks: { color: FONT_COLOR },
+                        grid: { color: GRID_COLOR }
+                    }
+                }
+            };
+
+            var hrTechGapCtx = document.getElementById('hrTechGapChart').getContext('2d');
+            var hrTechGapChart = new Chart(hrTechGapCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Líderes de RR.HH. insatisfechos con su tecnología', 'Empleados con dificultades para usar la tecnología'].map(wrapLabel),
+                    datasets: [{
+                        label: '% de Insatisfacción / Dificultad',
+                        data: [55, 69],
+                        backgroundColor: [PALETTE.red, PALETTE.orange],
+                        borderColor: ['#FFFFFF'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    ...defaultOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: FONT_COLOR,
+                                callback: function(value) { return value + '%' }
+                            },
+                            grid: { color: GRID_COLOR }
+                        },
+                        y: {
+                           ticks: { color: FONT_COLOR },
+                           grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const generateContentWithBackoff = async (prompt, retries = 3, delay = 1000) => {
+                try {
+                    const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                    const payload = { contents: chatHistory };
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && retries > 0) {
+                            await new Promise(res => setTimeout(res, delay));
+                            return generateContentWithBackoff(prompt, retries - 1, delay * 2);
+                        }
+                        throw new Error(`API call failed with status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('No content found in the API response.');
+                    }
+                } catch (error) {
+                    console.error('Error generating content:', error);
+                    return 'Hubo un error al generar la descripción del puesto. Por favor, inténtalo de nuevo.';
+                }
+            };
+
+            const generateButton = document.getElementById('generate-button');
+            const jobDescriptionInput = document.getElementById('job-description-input');
+            const jobDescriptionOutput = document.getElementById('job-description-output');
+            const loadingIndicator = document.getElementById('loading-indicator');
+
+            generateButton.addEventListener('click', async () => {
+                const userDescription = jobDescriptionInput.value;
+                if (!userDescription.trim()) {
+                    jobDescriptionOutput.innerText = 'Por favor, describe el puesto que deseas generar.';
+                    return;
+                }
+
+                loadingIndicator.classList.remove('hidden');
+                generateButton.disabled = true;
+                jobDescriptionOutput.innerText = '';
+                
+                const fullPrompt = `Actúa como un reclutador experto para una empresa argentina de comercialización de acero inoxidable llamada Famiq S.R.L. Crea una descripción de puesto profesional y atractiva. Aquí está la descripción del puesto que me proporcionaste: "${userDescription}". No incluyas etiquetas de marcado como HTML o Markdown en la respuesta.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                loadingIndicator.classList.add('hidden');
+                generateButton.disabled = false;
+                jobDescriptionOutput.innerText = generatedText;
+            });
+            
+            const generateTrainingButton = document.getElementById('generate-training-button');
+            const trainingInput = document.getElementById('training-input');
+            const trainingOutput = document.getElementById('training-output');
+            const trainingLoadingIndicator = document.getElementById('training-loading-indicator');
+
+            generateTrainingButton.addEventListener('click', async () => {
+                const userTrainingInput = trainingInput.value;
+                if (!userTrainingInput.trim()) {
+                    trainingOutput.innerText = 'Por favor, describe el rol y los objetivos de formación.';
+                    return;
+                }
+                
+                trainingLoadingIndicator.classList.remove('hidden');
+                generateTrainingButton.disabled = true;
+                trainingOutput.innerText = '';
+                
+                const fullPrompt = `Actúa como un especialista en desarrollo de talento para una empresa argentina de comercialización de acero inoxidable, Famiq S.R.L. Crea un plan de capacitación detallado para el siguiente rol y sus objetivos de formación: "${userTrainingInput}". El plan debe ser claro, estructurado, con viñetas y pasos lógicos. No incluyas etiquetas de marcado como HTML o Markdown.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                trainingLoadingIndicator.classList.add('hidden');
+                generateTrainingButton.disabled = false;
+                trainingOutput.innerText = generatedText;
+            });
+
+            const generateInterviewButton = document.getElementById('generate-interview-button');
+            const interviewInput = document.getElementById('interview-input');
+            const interviewOutput = document.getElementById('interview-output');
+            const interviewLoadingIndicator = document.getElementById('interview-loading-indicator');
+
+            generateInterviewButton.addEventListener('click', async () => {
+                const userInterviewInput = interviewInput.value;
+                if (!userInterviewInput.trim()) {
+                    interviewOutput.innerText = 'Por favor, describe el puesto y las habilidades para generar preguntas.';
+                    return;
+                }
+                
+                interviewLoadingIndicator.classList.remove('hidden');
+                generateInterviewButton.disabled = true;
+                interviewOutput.innerText = '';
+
+                const fullPrompt = `Actúa como un reclutador experto y genera una lista de preguntas de entrevista para un candidato. El rol y las habilidades son: "${userInterviewInput}". Las preguntas deben ser una mezcla de preguntas de comportamiento, situacionales y técnicas. El formato debe ser claro y usar viñetas. No incluyas etiquetas de marcado como HTML o Markdown en la respuesta.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                interviewLoadingIndicator.classList.add('hidden');
+                generateInterviewButton.disabled = false;
+                interviewOutput.innerText = generatedText;
+            });
+            
+            const generateReviewButton = document.getElementById('generate-review-button');
+            const reviewInput = document.getElementById('review-input');
+            const reviewOutput = document.getElementById('review-output');
+            const reviewLoadingIndicator = document.getElementById('review-loading-indicator');
+
+            generateReviewButton.addEventListener('click', async () => {
+                const userReviewInput = reviewInput.value;
+                if (!userReviewInput.trim()) {
+                    reviewOutput.innerText = 'Por favor, describe los logros y áreas de mejora del empleado.';
+                    return;
+                }
+
+                reviewLoadingIndicator.classList.remove('hidden');
+                generateReviewButton.disabled = true;
+                reviewOutput.innerText = '';
+
+                const fullPrompt = `Actúa como un gerente de personal para una empresa argentina de comercialización de acero inoxidable, Famiq S.R.L. Crea un borrador de una evaluación de desempeño para un empleado. La evaluación debe ser profesional, estructurada y equilibrada. Aquí están los logros y las áreas de mejora: "${userReviewInput}". La evaluación debe comenzar con un resumen general, seguido de secciones para Logros Destacados y Áreas de Crecimiento. El formato debe ser claro y profesional. No incluyas etiquetas de marcado como HTML o Markdown.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                reviewLoadingIndicator.classList.add('hidden');
+                generateReviewButton.disabled = false;
+                reviewOutput.innerText = generatedText;
+            });
+
+            const generateAnnouncementButton = document.getElementById('generate-announcement-button');
+            const announcementInput = document.getElementById('announcement-input');
+            const announcementOutput = document.getElementById('announcement-output');
+            const announcementLoadingIndicator = document.getElementById('announcement-loading-indicator');
+
+            generateAnnouncementButton.addEventListener('click', async () => {
+                const userAnnouncementInput = announcementInput.value;
+                if (!userAnnouncementInput.trim()) {
+                    announcementOutput.innerText = 'Por favor, describe el propósito del anuncio.';
+                    return;
+                }
+
+                announcementLoadingIndicator.classList.remove('hidden');
+                generateAnnouncementButton.disabled = true;
+                announcementOutput.innerText = '';
+
+                const fullPrompt = `Actúa como un especialista en comunicación de RR.HH. para la empresa Famiq S.R.L. Redacta un borrador de anuncio interno con un tono profesional y optimista. La descripción del anuncio es la siguiente: "${userAnnouncementInput}". Incluye un asunto (Subject:), un saludo, un cuerpo del mensaje claro y conciso, y un cierre. No utilices etiquetas de marcado como HTML o Markdown.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                announcementLoadingIndicator.classList.add('hidden');
+                generateAnnouncementButton.disabled = false;
+                announcementOutput.innerText = generatedText;
+            });
+
+            const generateOnboardingButton = document.getElementById('generate-onboarding-button');
+            const onboardingInput = document.getElementById('onboarding-input');
+            const onboardingOutput = document.getElementById('onboarding-output');
+            const onboardingLoadingIndicator = document.getElementById('onboarding-loading-indicator');
+
+            generateOnboardingButton.addEventListener('click', async () => {
+                const userOnboardingInput = onboardingInput.value;
+                if (!userOnboardingInput.trim()) {
+                    onboardingOutput.innerText = 'Por favor, describe el puesto y el departamento del nuevo empleado.';
+                    return;
+                }
+
+                onboardingLoadingIndicator.classList.remove('hidden');
+                generateOnboardingButton.disabled = true;
+                onboardingOutput.innerText = '';
+
+                const fullPrompt = `Actúa como un especialista de RR.HH. para una empresa argentina de comercialización de acero inoxidable. Crea una lista de verificación de incorporación detallada y exhaustiva para un nuevo empleado. El puesto y el departamento son: "${userOnboardingInput}". La lista debe estar organizada por etapas lógicas (ej. Antes del primer día, Primer día, Primera semana, Primer mes) y ser fácil de seguir. Utiliza viñetas para cada tarea. No incluyas etiquetas de marcado como HTML o Markdown.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                onboardingLoadingIndicator.classList.add('hidden');
+                generateOnboardingButton.disabled = false;
+                onboardingOutput.innerText = generatedText;
+            });
+
+            const generateTeamButton = document.getElementById('generate-team-button');
+            const teamBuildingInput = document.getElementById('team-building-input');
+            const teamOutput = document.getElementById('team-output');
+            const teamLoadingIndicator = document.getElementById('team-loading-indicator');
+
+            generateTeamButton.addEventListener('click', async () => {
+                const userTeamInput = teamBuildingInput.value;
+                if (!userTeamInput.trim()) {
+                    teamOutput.innerText = 'Por favor, describe el equipo, el presupuesto y el objetivo para generar ideas.';
+                    return;
+                }
+
+                teamLoadingIndicator.classList.remove('hidden');
+                generateTeamButton.disabled = true;
+                teamOutput.innerText = '';
+                
+                const fullPrompt = `Actúa como un experto en cultura corporativa. Genera 3-5 ideas de actividades de team building para una empresa. El equipo y el objetivo son: "${userTeamInput}". Las ideas deben ser creativas, prácticas y organizadas en una lista con viñetas. Para cada idea, incluye un título, una breve descripción y una estimación de costo (e.g., Bajo, Medio, Alto). No incluyas etiquetas de marcado como HTML o Markdown.`;
+
+                const generatedText = await generateContentWithBackoff(fullPrompt);
+
+                teamLoadingIndicator.classList.add('hidden');
+                generateTeamButton.disabled = false;
+                teamOutput.innerText = generatedText;
+            });
+        });
+    </script>
+</body>
+</html>

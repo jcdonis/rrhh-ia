@@ -1,0 +1,377 @@
+---
+// Client-side logic for AI generation functionality
+---
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Generic function to handle AI generation for any section
+    async function handleAIGeneration(button, input, loadingIndicator, output, apiEndpoint, inputKey) {
+      const userInput = input.value.trim();
+      
+      // Validate input
+      if (!userInput) {
+        output.textContent = 'Por favor, completa el campo de entrada.';
+        output.classList.add('fade-in');
+        //showResponseActions(output.id);
+        return;
+      }
+
+      // Show loading state
+      loadingIndicator.classList.remove('hidden');
+      button.disabled = true;
+      output.textContent = '';
+      output.classList.remove('fade-in');
+      //hideResponseActions(output.id);
+
+      try {
+        // Prepare request payload
+        const payload = {};
+        payload[inputKey] = userInput;
+
+        // Make API call
+        const response = await fetch(apiEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || `Error ${response.status}: ${response.statusText}`);
+        }
+
+        // Display generated content
+        output.textContent = result.content;
+        output.classList.add('fade-in');
+       // showResponseActions(output.id);
+
+      } catch (error) {
+        console.error('Error generating content:', error);
+        output.textContent = `Error: ${error.message}. Por favor, inténtalo de nuevo.`;
+        output.classList.add('fade-in');
+        //showResponseActions(output.id);
+      } finally {
+        // Hide loading state
+        loadingIndicator.classList.add('hidden');
+        button.disabled = false;
+      }
+    }
+
+    /*function showResponseActions(outputId) {
+      const responseActions = document.querySelector(`[data-response-actions="${outputId}"]`);
+      if (responseActions) {
+        responseActions.classList.remove('hidden');
+        responseActions.classList.add('flex');
+      }
+    }
+
+    function hideResponseActions(outputId) {
+      const responseActions = document.querySelector(`[data-response-actions="${outputId}"]`);
+      if (responseActions) {
+        responseActions.classList.add('hidden');
+        responseActions.classList.remove('flex');
+      }
+    }*/
+
+    // Initialize all AI generator sections
+    function initializeAIGenerators() {
+      // Job Description Generator
+      const jobButton = document.getElementById('generate-button');
+      const jobInput = document.getElementById('job-description-input');
+      const jobLoading = document.getElementById('loading-indicator');
+      const jobOutput = document.getElementById('job-description-output');
+
+      if (jobButton && jobInput && jobLoading && jobOutput) {
+        jobButton.addEventListener('click', () => {
+          handleAIGeneration(
+            jobButton, 
+            jobInput, 
+            jobLoading, 
+            jobOutput, 
+            '/api/generate-job-description', 
+            'description'
+          );
+        });
+      }
+
+      // Training Plan Generator
+      const trainingButton = document.getElementById('generate-training-button');
+      const trainingInput = document.getElementById('training-input');
+      const trainingLoading = document.getElementById('training-loading-indicator');
+      const trainingOutput = document.getElementById('training-output');
+
+      if (trainingButton && trainingInput && trainingLoading && trainingOutput) {
+        trainingButton.addEventListener('click', () => {
+          handleAIGeneration(
+            trainingButton, 
+            trainingInput, 
+            trainingLoading, 
+            trainingOutput, 
+            '/api/generate-training-plan', 
+            'input'
+          );
+        });
+      }
+
+      // Interview Questions Generator
+      const interviewButton = document.getElementById('generate-interview-button');
+      const interviewInput = document.getElementById('interview-input');
+      const interviewLoading = document.getElementById('interview-loading-indicator');
+      const interviewOutput = document.getElementById('interview-output');
+
+      if (interviewButton && interviewInput && interviewLoading && interviewOutput) {
+        interviewButton.addEventListener('click', () => {
+          handleAIGeneration(
+            interviewButton, 
+            interviewInput, 
+            interviewLoading, 
+            interviewOutput, 
+            '/api/generate-interview-questions', 
+            'input'
+          );
+        });
+      }
+
+      // Performance Review Generator
+      const reviewButton = document.getElementById('generate-review-button');
+      const reviewInput = document.getElementById('review-input');
+      const reviewLoading = document.getElementById('review-loading-indicator');
+      const reviewOutput = document.getElementById('review-output');
+
+      if (reviewButton && reviewInput && reviewLoading && reviewOutput) {
+        reviewButton.addEventListener('click', () => {
+          handleAIGeneration(
+            reviewButton, 
+            reviewInput, 
+            reviewLoading, 
+            reviewOutput, 
+            '/api/generate-performance-review', 
+            'input'
+          );
+        });
+      }
+
+      // Announcement Generator
+      const announcementButton = document.getElementById('generate-announcement-button');
+      const announcementInput = document.getElementById('announcement-input');
+      const announcementLoading = document.getElementById('announcement-loading-indicator');
+      const announcementOutput = document.getElementById('announcement-output');
+
+      if (announcementButton && announcementInput && announcementLoading && announcementOutput) {
+        announcementButton.addEventListener('click', () => {
+          handleAIGeneration(
+            announcementButton, 
+            announcementInput, 
+            announcementLoading, 
+            announcementOutput, 
+            '/api/generate-announcement', 
+            'input'
+          );
+        });
+      }
+
+      // Onboarding Generator
+      const onboardingButton = document.getElementById('generate-onboarding-button');
+      const onboardingInput = document.getElementById('onboarding-input');
+      const onboardingLoading = document.getElementById('onboarding-loading-indicator');
+      const onboardingOutput = document.getElementById('onboarding-output');
+
+      if (onboardingButton && onboardingInput && onboardingLoading && onboardingOutput) {
+        onboardingButton.addEventListener('click', () => {
+          handleAIGeneration(
+            onboardingButton, 
+            onboardingInput, 
+            onboardingLoading, 
+            onboardingOutput, 
+            '/api/generate-onboarding', 
+            'input'
+          );
+        });
+      }
+
+      // Team Building Generator
+      const teamButton = document.getElementById('generate-team-button');
+      const teamInput = document.getElementById('team-building-input');
+      const teamLoading = document.getElementById('team-loading-indicator');
+      const teamOutput = document.getElementById('team-output');
+
+      if (teamButton && teamInput && teamLoading && teamOutput) {
+        teamButton.addEventListener('click', () => {
+          handleAIGeneration(
+            teamButton, 
+            teamInput, 
+            teamLoading, 
+            teamOutput, 
+            '/api/generate-team-building', 
+            'input'
+          );
+        });
+      }
+    }
+
+    // Add keyboard support (Enter key to generate)
+    function addKeyboardSupport() {
+      const textareas = document.querySelectorAll('.ai-input');
+      textareas.forEach(textarea => {
+        textarea.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            // Find the corresponding button and click it
+            const section = textarea.closest('section');
+            const button = section.querySelector('.ai-generator-button');
+            if (button && !button.disabled) {
+              button.click();
+            }
+          }
+        });
+      });
+    }
+
+    // Add copy to clipboard functionality
+    function addCopyFunctionality() {
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      copyButtons.forEach(button => {
+        button.addEventListener('click', async () => {
+          const outputId = button.getAttribute('data-output-id');
+          const output = document.getElementById(outputId);
+          
+          if (!output || !output.textContent.trim()) {
+            return;
+          }
+
+          try {
+            await navigator.clipboard.writeText(output.textContent);
+            const originalHTML = button.innerHTML;
+            button.innerHTML = `
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            `;
+            button.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            button.classList.add('bg-green-600');
+            button.title = '¡Copiado!';
+            
+            setTimeout(() => {
+              button.innerHTML = originalHTML;
+              button.classList.remove('bg-green-600');
+              button.classList.add('bg-blue-600', 'hover:bg-blue-700');
+              button.title = 'Copiar respuesta';
+            }, 2000);
+          } catch (err) {
+            console.error('Error copying to clipboard:', err);
+            const originalHTML = button.innerHTML;
+            button.innerHTML = `
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            `;
+            button.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            button.classList.add('bg-red-600');
+            button.title = 'Error al copiar';
+            
+            setTimeout(() => {
+              button.innerHTML = originalHTML;
+              button.classList.remove('bg-red-600');
+              button.classList.add('bg-blue-600', 'hover:bg-blue-700');
+              button.title = 'Copiar respuesta';
+            }, 2000);
+          }
+        });
+      });
+    }
+
+    function addDownloadFunctionality() {
+      const downloadButtons = document.querySelectorAll('.download-btn');
+      downloadButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const outputId = button.getAttribute('data-output-id');
+          const queryType = button.getAttribute('data-query-type');
+          const output = document.getElementById(outputId);
+          
+          if (!output || !output.textContent.trim()) {
+            return;
+          }
+
+          try {
+            // Create filename based on query type and timestamp
+            const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+            const sanitizedQueryType = queryType.toLowerCase()
+              .replace(/[^a-z0-9\s]/g, '')
+              .replace(/\s+/g, '-')
+              .replace(/-+/g, '-')
+              .replace(/^-|-$/g, '');
+            const filename = `${sanitizedQueryType}-${timestamp}.txt`;
+
+            // Create and download file
+            const blob = new Blob([output.textContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            const originalHTML = button.innerHTML;
+            button.innerHTML = `
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            `;
+            button.classList.remove('bg-green-600', 'hover:bg-green-700');
+            button.classList.add('bg-blue-600');
+            button.title = '¡Guardado!';
+            
+            setTimeout(() => {
+              button.innerHTML = originalHTML;
+              button.classList.remove('bg-blue-600');
+              button.classList.add('bg-green-600', 'hover:bg-green-700');
+              button.title = 'Descargar como archivo';
+            }, 2000);
+
+          } catch (err) {
+            console.error('Error downloading file:', err);
+            const originalHTML = button.innerHTML;
+            button.innerHTML = `
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            `;
+            button.classList.remove('bg-green-600', 'hover:bg-green-700');
+            button.classList.add('bg-red-600');
+            button.title = 'Error al descargar';
+            
+            setTimeout(() => {
+              button.innerHTML = originalHTML;
+              button.classList.remove('bg-red-600');
+              button.classList.add('bg-green-600', 'hover:bg-green-700');
+              button.title = 'Descargar como archivo';
+            }, 2000);
+          }
+        });
+      });
+    }
+
+    // Initialize all functionality
+    initializeAIGenerators();
+    addKeyboardSupport();
+    addCopyFunctionality();
+    addDownloadFunctionality();
+
+    // Add helpful tooltips
+    function addTooltips() {
+      const textareas = document.querySelectorAll('.ai-input');
+      textareas.forEach(textarea => {
+        textarea.title = 'Presiona Ctrl+Enter (Cmd+Enter en Mac) para generar';
+      });
+    }
+
+    addTooltips();
+
+    console.log('[v0] AI Generator functionality initialized successfully');
+  });
+</script>

@@ -1,0 +1,122 @@
+---
+// Reusable AI generator section component
+export interface Props {
+  id: string;
+  title: string;
+  description: string;
+  inputLabel: string;
+  inputId: string;
+  placeholder: string;
+  buttonId: string;
+  buttonText: string;
+  buttonColor: string;
+  textColor?: string;
+  focusColor: string;
+  loadingId: string;
+  outputId: string;
+  apiEndpoint: string;
+  inputKey: string;
+}
+
+const { 
+  id, 
+  title, 
+  description, 
+  inputLabel, 
+  inputId, 
+  placeholder, 
+  buttonId, 
+  buttonText, 
+  buttonColor, 
+  textColor = "text-white",
+  focusColor, 
+  loadingId, 
+  outputId,
+  apiEndpoint,
+  inputKey
+} = Astro.props;
+---
+
+<section id={id} class="mb-16 bg-white rounded-lg shadow-md p-8">
+  <h2 class="text-3xl font-bold text-center mb-2">✨ {title} ✨</h2>
+  <p class="text-center max-w-3xl mx-auto mb-8">{description}</p>
+
+  <div class="max-w-xl mx-auto">
+    <label for={inputId} class="block text-gray-700 font-bold mb-2">{inputLabel}</label>
+    <!-- Added character counter and enhanced input container -->
+    <div class="ai-input-container relative">
+      <textarea 
+        id={inputId} 
+        class={`ai-input w-full h-24 p-3 mb-4 rounded-lg border-2 border-gray-300 focus:outline-none ${focusColor} transition resize-none`}
+        placeholder={placeholder}
+        data-api-endpoint={apiEndpoint}
+        data-input-key={inputKey}
+        maxlength="1000"
+      ></textarea>
+      <div class="character-counter" data-counter-for={inputId}>0/1000</div>
+    </div>
+
+    <button 
+      id={buttonId} 
+      class={`ai-generator-button w-full ${buttonColor} ${textColor} font-bold py-3 px-4 rounded-lg transition mb-4`}
+    >
+      ✨ {buttonText} ✨
+    </button>
+
+    <div id={loadingId} class="text-center text-gray-500 font-semibold hidden">
+      <span class="loading-dots">Generando</span>
+    </div>
+
+    <div id={outputId} class="bg-gray-100 p-6 rounded-lg whitespace-pre-wrap leading-relaxed min-h-[200px] mt-4 group relative">
+      
+      <!-- The generated text will appear here -->
+    </div>
+    <!-- Updated buttons to be minimalist with only icons and show only when content exists -->
+      <div class="response-actions py-3 top-2 right-2 flex gap-1" data-response-actions={outputId}>
+        <button class="copy-btn bg-blue-600 hover:bg-blue-700 text-white p-1.5 rounded transition-colors duration-200 flex items-center justify-center" data-output-id={outputId} title="Copiar respuesta">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2v8a2 2 0 002 2z"></path>
+          </svg>
+        </button>
+        <button class="download-btn bg-green-600 hover:bg-green-700 text-white p-1.5 rounded transition-colors duration-200 flex items-center justify-center" data-output-id={outputId} data-query-type={title} title="Descargar como archivo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </button>
+      </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const textarea = document.getElementById('{inputId}');
+    const counter = document.querySelector('[data-counter-for="{inputId}"]');
+    
+    if (textarea && counter) {
+      textarea.addEventListener('input', function() {
+        const length = this.value.length;
+        const maxLength = parseInt(this.getAttribute('maxlength')) || 1000;
+        counter.textContent = `${length}/${maxLength}`;
+        
+        // Update counter styling based on length
+        counter.classList.remove('warning', 'error');
+        if (length > maxLength * 0.9) {
+          counter.classList.add('error');
+        } else if (length > maxLength * 0.8) {
+          counter.classList.add('warning');
+        }
+      });
+    }
+
+    // Show response actions when content exists
+    /*const outputDiv = document.getElementById('{outputId}');
+    if (outputDiv) {
+      outputDiv.addEventListener('input', function() {
+        const responseActions = document.querySelector('[data-response-actions="{outputId}"]');
+        if (responseActions) {
+          responseActions.classList.toggle('hidden', this.textContent.trim() === '');
+        }
+      });
+    }*/
+  });
+</script>
